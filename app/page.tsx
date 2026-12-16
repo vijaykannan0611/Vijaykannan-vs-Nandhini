@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
+import TempleScene from "../components/TempleScene";
 export default function Home() {
   const [countdown, setCountdown] = useState({
     days: 0,
@@ -47,14 +47,17 @@ export default function Home() {
 
         <p className="tamil-title">திருமண அழைப்பிதழ்</p>
 
-        <div className="temple-art">
+<TempleScene />
+
+
+      {/*  { <div className="temple-art">
           <div className="temple-top">✦</div>
           <div className="temple-tier tier-one">◆ ◆ ◆ ◆ ◆</div>
           <div className="temple-tier tier-two">◆ ◆ ◆ ◆</div>
           <div className="temple-tier tier-three">◆ ◆ ◆</div>
           <div className="temple-tier tier-four">◆ ◆</div>
           <div className="temple-door">ॐ</div>
-        </div>
+        </div>} */}
 
         <p className="invitation-text">Together with our families</p>
 
