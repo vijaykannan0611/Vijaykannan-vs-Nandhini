@@ -24,3 +24,221 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.wedding-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #563019 0%, #21130f 48%, #09090d 100%);
+  color: #ffe6b0;
+  font-family: Georgia, serif;
+  text-align: center;
+  padding: 55px 20px 30px;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image: radial-gradient(#fff0c0 1px, transparent 1px);
+  background-size: 45px 45px;
+  animation: sparkle 5s linear infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: auto;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: #eac477;
+}
+
+.tamil-title {
+  color: #f8d58e;
+  font-size: 24px;
+  margin-top: 30px;
+}
+
+.temple-art {
+  width: 250px;
+  height: 260px;
+  margin: 25px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  filter: drop-shadow(0 0 20px #d69a43);
+  perspective: 600px;
+  animation: templeFloat 4s ease-in-out infinite;
+}
+
+.temple-top {
+  font-size: 32px;
+  color: #ffe2a0;
+}
+
+.temple-tier {
+  background: linear-gradient(90deg, #75421c, #e8b75c, #75421c);
+  color: #6d3414;
+  border: 2px solid #f4d28c;
+  padding: 10px;
+  transform: perspective(400px) rotateX(-8deg);
+  box-shadow: 0 5px 15px #0008;
+}
+
+.tier-one { width: 80px; }
+.tier-two { width: 125px; }
+.tier-three { width: 175px; }
+.tier-four { width: 225px; }
+
+.temple-door {
+  width: 240px;
+  height: 45px;
+  background: linear-gradient(90deg, #70401d, #e4b65d, #70401d);
+  border: 2px solid #f4d28c;
+  border-radius: 5px 5px 0 0;
+  color: #582d16;
+  font-size: 27px;
+}
+
+.invitation-text {
+  letter-spacing: 2px;
+  color: #d8c3a0;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 65px);
+  color: #ffe0a0;
+  font-weight: normal;
+  margin: 18px 0;
+  text-shadow: 0 0 25px #d59a45;
+}
+
+.heart {
+  color: #e9a17c;
+  font-size: .75em;
+}
+
+.gold-divider {
+  font-size: 27px;
+  color: #e9bd70;
+}
+
+.wedding-date {
+  font-size: 32px;
+  letter-spacing: 5px;
+  color: #ffe0a0;
+  margin-bottom: 8px;
+}
+
+.wedding-time {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #d9bd91;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px auto;
+}
+
+.count-box {
+  min-width: 78px;
+  padding: 15px 10px;
+  border: 1px solid #bd9252;
+  background: #3a241c99;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.count-box strong {
+  font-size: 28px;
+  color: #ffdda0;
+}
+
+.count-box span {
+  font-size: 11px;
+  color: #d8bd92;
+}
+
+.enter-button {
+  padding: 16px 28px;
+  border: 1px solid #f7d28c;
+  border-radius: 35px;
+  background: linear-gradient(120deg, #9b5c24, #edc477, #9b5c24);
+  color: #29170c;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.enter-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #e8b75c;
+}
+
+.lantern {
+  position: absolute;
+  z-index: 1;
+  font-size: 35px;
+  animation: lanternFloat 7s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px #f3b94c);
+}
+
+.lantern-one { left: 10%; top: 20%; }
+.lantern-two { right: 12%; top: 35%; animation-delay: 2s; }
+.lantern-three { left: 20%; top: 70%; animation-delay: 4s; }
+
+.welcome-message {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #c49a5b;
+  background: #251811e8;
+  line-height: 1.8;
+  animation: sparkle 1s ease;
+}
+
+footer {
+  position: relative;
+  margin-top: 55px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #c49a5b;
+}
+
+@keyframes lanternFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-35px) rotate(5deg); }
+}
+
+@keyframes templeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: .3; }
+  50% { opacity: .65; }
+}
+
+@media (max-width: 600px) {
+  .wedding-page { padding-top: 45px; }
+  .eyebrow { letter-spacing: 2px; }
+  .temple-art { transform: scale(.85); margin: 10px auto; }
+  .count-box { min-width: 65px; }
+  .wedding-date { font-size: 25px; }
+}

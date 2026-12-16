@@ -1,69 +1,113 @@
-import Image from "next/image";
+
+"use client";
+
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [countdown, setCountdown] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    const target = new Date(
+      "2027-02-18T07:35:00+05:30"
+    ).getTime();
+
+    const update = () => {
+      const difference = Math.max(0, target - Date.now());
+
+      setCountdown({
+        days: Math.floor(difference / 86400000),
+        hours: Math.floor((difference / 3600000) % 24),
+        minutes: Math.floor((difference / 60000) % 60),
+        seconds: Math.floor((difference / 1000) % 60),
+      });
+    };
+
+    update();
+    const timer = setInterval(update, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="wedding-page">
+      <div className="stars" />
+      <div className="lantern lantern-one">🏮</div>
+      <div className="lantern lantern-two">🏮</div>
+      <div className="lantern lantern-three">🏮</div>
+
+      <div className="hero-content">
+        <p className="eyebrow">✦ WITH THE BLESSINGS OF THE ALMIGHTY ✦</p>
+
+        <p className="tamil-title">திருமண அழைப்பிதழ்</p>
+
+        <div className="temple-art">
+          <div className="temple-top">✦</div>
+          <div className="temple-tier tier-one">◆ ◆ ◆ ◆ ◆</div>
+          <div className="temple-tier tier-two">◆ ◆ ◆ ◆</div>
+          <div className="temple-tier tier-three">◆ ◆ ◆</div>
+          <div className="temple-tier tier-four">◆ ◆</div>
+          <div className="temple-door">ॐ</div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <p className="invitation-text">Together with our families</p>
+
+        <h1>
+          Vijaykannan
+          <span className="heart"> ♥ </span>
+          Nandhini
+        </h1>
+
+        <div className="gold-divider">❧ ❀ ❧</div>
+
+        <p className="wedding-date">18 · 02 · 2027</p>
+        <p className="wedding-time">THURSDAY · 7:35 AM – 9:00 AM</p>
+
+        <div className="countdown">
+          {[
+            ["Days", countdown.days],
+            ["Hours", countdown.hours],
+            ["Minutes", countdown.minutes],
+            ["Seconds", countdown.seconds],
+          ].map(([label, value]) => (
+            <div className="count-box" key={label}>
+              <strong>{String(value).padStart(2, "0")}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+
+        <button
+          className="enter-button"
+          onClick={() => setEntered(!entered)}
+        >
+          {entered ? "♥ Welcome to our celebration ♥" : "ENTER OUR WEDDING INVITATION"}
+        </button>
+
+        {entered && (
+          <div className="welcome-message">
+            <h2>With love, Vijaykannan & Nandhini</h2>
+            <p>
+              We warmly invite you to celebrate our special day
+              and bless our new beginning.
+            </p>
+            <p>17 February – Engagement · 6 PM onwards</p>
+            <p>18 February – Wedding · 7:35 AM</p>
+            <p>
+              Puttuthoppu Chokkanathar Koil Mandapam,
+              Aarapalayam, Madurai.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <footer>MADE WITH LOVE · VIJAYKANNAN ♥ NANDHINI</footer>
+    </main>
   );
 }
