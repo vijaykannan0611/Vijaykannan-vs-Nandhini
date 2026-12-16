@@ -1,6 +1,8 @@
 
 "use client";
-
+import FlowerPetals from "@/components/FlowerPetals";
+import WeddingSlideshow from "@/components/WeddingSlideshow";
+import TempleDoorIntro from "@/components/TempleDoorIntro";
 import { useEffect, useState } from "react";
 import TempleScene from "../components/TempleScene";
 export default function Home() {
@@ -47,18 +49,14 @@ export default function Home() {
 
         <p className="tamil-title">திருமண அழைப்பிதழ்</p>
 
+{/* 3D Temple */}
 <TempleScene />
 
+{/* Full-screen falling flower animation */}
+<FlowerPetals />
 
-      {/*  { <div className="temple-art">
-          <div className="temple-top">✦</div>
-          <div className="temple-tier tier-one">◆ ◆ ◆ ◆ ◆</div>
-          <div className="temple-tier tier-two">◆ ◆ ◆ ◆</div>
-          <div className="temple-tier tier-three">◆ ◆ ◆</div>
-          <div className="temple-tier tier-four">◆ ◆</div>
-          <div className="temple-door">ॐ</div>
-        </div>} */}
 
+     
         <p className="invitation-text">Together with our families</p>
 
         <h1>
@@ -108,7 +106,10 @@ export default function Home() {
             </p>
           </div>
         )}
-      </div>
+      
+</div>
+
+<WeddingSlideshow />
 
       <footer>MADE WITH LOVE · VIJAYKANNAN ♥ NANDHINI</footer>
     </main>

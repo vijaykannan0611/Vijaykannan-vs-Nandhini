@@ -242,3 +242,72 @@ footer {
   .count-box { min-width: 65px; }
   .wedding-date { font-size: 25px; }
 }
+
+.wedding-slideshow {
+  text-align: center;
+  padding: 80px 20px;
+  color: #f8df9d;
+}
+
+.slide-label {
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+.wedding-slideshow h2 {
+  font-size: clamp(25px, 4vw, 42px);
+  margin: 20px 0 35px;
+}
+
+.slide-frame {
+  position: relative;
+  width: min(900px, 95%);
+  height: 520px;
+  margin: auto;
+  overflow: hidden;
+  border: 2px solid #d4a85c;
+  border-radius: 16px;
+  box-shadow: 0 0 35px #d4a85c55;
+}
+
+.slide-image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.5s ease,
+              transform 5s ease;
+}
+
+.slide-image.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  margin-top: 25px;
+}
+
+.slide-controls button {
+  background: #b88943;
+  color: #28150b;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slide-caption {
+  margin-top: 25px;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .slide-frame {
+    height: 380px;
+  }
+}
